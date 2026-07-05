@@ -6,6 +6,13 @@ const Demos: React.FC = () => {
   const demos = [
     {
       type: "EDUCATION",
+      title: "CCT Computer Education",
+      url: "https://www.cctcomputereducation.in/",
+      image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=1200",
+      tag: "✅ Real Client · Education"
+    },
+    {
+      type: "EDUCATION",
       title: "English Journey Institute",
       url: "https://englishjourneyinstitute.in/",
       image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&q=80&w=1200",
@@ -64,7 +71,7 @@ const Demos: React.FC = () => {
             OUR WORK<span className="text-blue-500">.</span>
           </h1>
           <p className="text-zinc-400 text-lg md:text-2xl font-semibold mb-6 leading-relaxed">
-            2 real client websites delivered in Delhi. Additional designs shown as samples.
+            5 real client websites delivered in Delhi. Additional designs shown as samples.
           </p>
           <p className="text-zinc-400 text-sm font-semibold">
             👇 Click on any project below to view the live website
