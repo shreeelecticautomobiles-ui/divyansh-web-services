@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { BUSINESS_INFO, ROUTES } from '../constants';
 import HeroMockup from '../components/HeroMockup';
 
@@ -114,15 +115,84 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Testimonials Placeholder */}
-      <section className="py-20 md:py-48 px-4 md:px-6 bg-[#0d0d0d]/80 border-t border-white/5 max-w-full overflow-x-hidden">
-        <div className="container mx-auto max-w-7xl">
-          <div className="text-center mb-12 md:mb-24 px-2">
-            <h2 className="text-[10px] font-black text-zinc-400 uppercase tracking-[0.4em] md:tracking-[0.5em] mb-4 md:mb-6">Client Echoes</h2>
-            <h3 className="text-3xl md:text-4xl font-black tracking-tighter text-white">Trusted by Local Leaders.</h3>
+      {/* Testimonials Section */}
+      <section className="py-24 md:py-36 lg:py-48 px-4 md:px-6 bg-zinc-950/60 border-t border-white/5 relative max-w-full overflow-hidden">
+        {/* Soft blue radial gradient & floating blurred background circles */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/5 blur-[150px] rounded-full"></div>
+          
+          <motion.div 
+            className="absolute w-[300px] h-[300px] bg-blue-500/5 rounded-full blur-[90px]"
+            animate={{
+              x: [0, 40, -20, 0],
+              y: [0, -40, 30, 0],
+            }}
+            transition={{
+              duration: 20,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+            style={{ top: '15%', left: '10%' }}
+          />
+          <motion.div 
+            className="absolute w-[350px] h-[350px] bg-cyan-500/5 rounded-full blur-[100px]"
+            animate={{
+              x: [0, -50, 40, 0],
+              y: [0, 50, -30, 0],
+            }}
+            transition={{
+              duration: 24,
+              repeat: Infinity,
+              ease: "easeInOut"
+            }}
+            style={{ bottom: '20%', right: '15%' }}
+          />
+          {/* Tiny animated particles */}
+          {Array.from({ length: 8 }).map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-1 h-1 bg-blue-400/25 rounded-full"
+              style={{
+                top: `${20 + i * 10}%`,
+                left: `${15 + (i * 23) % 70}%`,
+              }}
+              animate={{
+                y: [0, -25, 0],
+                opacity: [0.15, 0.6, 0.15],
+                scale: [0.8, 1.2, 0.8]
+              }}
+              transition={{
+                duration: 6 + i * 1.5,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            />
+          ))}
+        </div>
+
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="container mx-auto max-w-7xl relative z-10"
+        >
+          <div className="text-center mb-16 md:mb-24 px-4">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4">
+              Trusted by Local Businesses
+            </h2>
+            <p className="text-zinc-300 leading-relaxed font-medium text-base md:text-lg max-w-2xl mx-auto">
+              Real feedback from businesses that trusted Divyansh Web Services with their online presence.
+            </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 w-full">
+          <motion.div 
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 w-full"
+          >
             <TestimonialCard 
               name="Shivek Pandita"
               role="Founder - Skill Mentor Academy"
@@ -141,8 +211,8 @@ const Home: React.FC = () => {
               quote="I appreciated how quickly changes were made whenever I requested them. The final website exceeded my expectations."
               logo="https://i.ibb.co/4wgG6WkM/a.png"
             />
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* Hero-like Final CTA */}
@@ -187,47 +257,100 @@ const ProcessStep = ({ num, title, desc }: { num: string, title: string, desc: s
   </div>
 );
 
-const TestimonialCard = ({ name, role, quote, logo, verified = true }: { name: string, role: string, quote: string, logo?: string, verified?: boolean }) => (
-  <div className="p-6 md:p-12 glass rounded-3xl md:rounded-[40px] border border-white/5 hover:border-blue-500/30 transition-all flex flex-col justify-between group">
-    <div>
-      {/* 5-star rating */}
-      <div className="flex gap-1.5 mb-3 text-amber-400">
-        {"★".split('').concat(Array(5).fill('★')).slice(0, 5).map((star, i) => (
-          <span key={i} className="text-lg md:text-xl">★</span>
-        ))}
-      </div>
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.1
+    }
+  }
+};
 
-      {/* Verified Client Badge */}
-      {verified && (
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full mb-6">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span className="text-emerald-400 font-extrabold text-[9px] tracking-wider uppercase">Verified Client</span>
-        </div>
-      )}
+const cardVariants = {
+  hidden: { opacity: 0, y: 35 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.215, 0.61, 0.355, 1]
+    }
+  }
+};
 
-      <div className="text-blue-500 text-3xl md:text-4xl mb-4 leading-none select-none">“</div>
-      <p className="text-zinc-300 text-base md:text-lg italic mb-8 font-medium leading-relaxed">
-        {quote}
-      </p>
-    </div>
-    
-    <div className="flex items-center gap-4 mt-auto pt-5 border-t border-white/5">
-      {logo && (
-        <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 overflow-hidden flex items-center justify-center p-1.5 shrink-0 group-hover:border-blue-500/20 transition-all">
-          <img 
-            src={logo} 
-            alt={`${name} logo`} 
-            className="max-w-full max-h-full object-contain rounded" 
-            referrerPolicy="no-referrer" 
-          />
+const TestimonialCard = ({ name, role, quote, logo, verified = true }: { name: string, role: string, quote: string, logo?: string, verified?: boolean }) => {
+  const parts = role.split(/\s*[-–,]\s*/);
+  const positionText = parts[0] || role;
+  const companyText = parts[1] || "";
+
+  return (
+    <motion.div 
+      variants={cardVariants}
+      whileHover={{ 
+        y: -8,
+        borderColor: "rgba(59, 130, 246, 0.35)",
+        boxShadow: "0 20px 40px rgba(59, 130, 246, 0.12)",
+      }}
+      transition={{ duration: 0.35, ease: "easeInOut" }}
+      className="p-8 md:p-10 lg:p-12 bg-zinc-950/40 backdrop-blur-md rounded-[24px] border border-white/[0.08] flex flex-col justify-between group overflow-hidden relative"
+    >
+      {/* Background Quote Mark with 10% opacity */}
+      <div className="absolute right-8 top-10 text-blue-500/10 text-9xl font-serif leading-none pointer-events-none select-none">“</div>
+
+      <div className="relative z-10">
+        {/* 5-star rating */}
+        <div className="flex gap-1 mb-4 text-amber-400">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <span key={i} className="text-lg md:text-xl">★</span>
+          ))}
         </div>
-      )}
-      <div>
-        <h4 className="text-white font-black text-base md:text-lg tracking-tight">{name}</h4>
-        <p className="text-zinc-400 font-bold text-[10px] md:text-xs uppercase tracking-widest mt-1 leading-none">{role}</p>
+
+        {/* Verified Client Badge */}
+        {verified && (
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full mb-6 shadow-[0_0_15px_rgba(16,185,129,0.12)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="text-emerald-400 font-extrabold text-[9px] tracking-wider uppercase">🟢 Verified Client</span>
+          </div>
+        )}
+
+        <p className="text-zinc-300 text-base md:text-lg leading-relaxed font-medium mb-8 relative z-10">
+          "{quote}"
+        </p>
       </div>
-    </div>
-  </div>
-);
+      
+      {/* Divider */}
+      <div className="w-full h-[1px] bg-white/[0.08] my-6 relative z-10"></div>
+
+      {/* Client profile */}
+      <div className="flex items-center gap-4 relative z-10">
+        {logo && (
+          <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 overflow-hidden flex items-center justify-center p-1.5 shrink-0 group-hover:border-blue-500/30 transition-all duration-350 ease-in-out">
+            <img 
+              src={logo} 
+              alt={`${name} logo`} 
+              className="max-w-full max-h-full object-contain rounded transition-transform duration-350 group-hover:scale-[1.05]" 
+              referrerPolicy="no-referrer" 
+            />
+          </div>
+        )}
+        <div className="flex flex-col justify-center">
+          <h4 className="text-white font-bold text-base md:text-lg tracking-tight leading-tight mb-1">{name}</h4>
+          <div className="flex flex-col">
+            <span className="text-zinc-400 font-bold text-[9px] md:text-[10px] uppercase tracking-widest leading-none">
+              {positionText}
+            </span>
+            {companyText && (
+              <span className="text-blue-400/85 font-bold text-[8px] md:text-[9px] uppercase tracking-wider mt-1.5 leading-none">
+                {companyText}
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
 
 export default Home;
