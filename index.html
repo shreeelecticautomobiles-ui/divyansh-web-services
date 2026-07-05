@@ -134,6 +134,21 @@
       .animate-fade-up {
         animation: fadeUp 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
       }
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+      @keyframes floatDelay {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+      }
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+      .animate-float-delay {
+        animation: floatDelay 7s ease-in-out infinite;
+        animation-delay: 2.5s;
+      }
       .glass {
         background: rgba(255, 255, 255, 0.03);
         backdrop-filter: blur(16px);
