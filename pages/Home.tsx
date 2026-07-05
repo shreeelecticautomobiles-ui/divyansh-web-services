@@ -124,19 +124,19 @@ const Home: React.FC = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 w-full">
             <TestimonialCard 
-              name="Dr. Sameer Gupta"
-              role="Director, Raj Health Clinic"
-              quote="The WhatsApp integration literally doubled our appointment rate in the first month."
+              name="Shivek Pandita"
+              role="Founder- Skill Mentor Academy"
+              quote="Working with Divyansh was easy. He was responsive to feedback and delivered a clean, modern website that represents our institute well."
             />
             <TestimonialCard 
-              name="Rahul Sharma"
-              role="Founder, Divyansh Coaching"
-              quote="Professionalism at its peak. The site looks better than our biggest national competitors."
+              name="Sumit"
+              role="Founder, English Journey"
+              quote="The website is simple, professional, and easy for our students to use. It clearly presents our courses and has made our online presence much stronger."
             />
             <TestimonialCard 
-              name="Vikram Singh"
-              role="Owner, Powerzone Gym"
-              quote="Fast, clean, and mobile-friendly. Exactly what I needed for my gym's digital footprint."
+              name="Ram"
+              role="Owner, CCT Computer Education"
+              quote="I appreciated how quickly changes were made whenever I requested them. The final website exceeded my expectations."
             />
           </div>
         </div>
