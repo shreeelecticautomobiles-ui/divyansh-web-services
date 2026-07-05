@@ -125,18 +125,21 @@ const Home: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 w-full">
             <TestimonialCard 
               name="Shivek Pandita"
-              role="Founder- Skill Mentor Academy"
+              role="Founder - Skill Mentor Academy"
               quote="Working with Divyansh was easy. He was responsive to feedback and delivered a clean, modern website that represents our institute well."
+              logo="https://i.ibb.co/PsLRqwSB/Black-White-Minimalist-Simple-Monogram-Typography-Logo.png"
             />
             <TestimonialCard 
               name="Sumit"
               role="Founder, English Journey"
               quote="The website is simple, professional, and easy for our students to use. It clearly presents our courses and has made our online presence much stronger."
+              logo="https://i.ibb.co/wZqWFYXH/images-3.jpg"
             />
             <TestimonialCard 
               name="Ram"
               role="Owner, CCT Computer Education"
               quote="I appreciated how quickly changes were made whenever I requested them. The final website exceeded my expectations."
+              logo="https://i.ibb.co/4wgG6WkM/a.png"
             />
           </div>
         </div>
@@ -184,15 +187,45 @@ const ProcessStep = ({ num, title, desc }: { num: string, title: string, desc: s
   </div>
 );
 
-const TestimonialCard = ({ name, role, quote }: { name: string, role: string, quote: string }) => (
-  <div className="p-6 md:p-12 glass rounded-3xl md:rounded-[40px] border border-white/5 hover:border-blue-500/30 transition-all">
-    <div className="text-blue-500 text-3xl md:text-4xl mb-6">“</div>
-    <p className="text-zinc-300 text-base md:text-lg italic mb-6 md:mb-10 font-medium leading-relaxed">
-      {quote}
-    </p>
+const TestimonialCard = ({ name, role, quote, logo, verified = true }: { name: string, role: string, quote: string, logo?: string, verified?: boolean }) => (
+  <div className="p-6 md:p-12 glass rounded-3xl md:rounded-[40px] border border-white/5 hover:border-blue-500/30 transition-all flex flex-col justify-between group">
     <div>
-      <h4 className="text-white font-black text-base md:text-lg tracking-tight">{name}</h4>
-      <p className="text-zinc-300 font-bold text-[10px] md:text-xs uppercase tracking-widest mt-1">{role}</p>
+      {/* 5-star rating */}
+      <div className="flex gap-1.5 mb-3 text-amber-400">
+        {"★".split('').concat(Array(5).fill('★')).slice(0, 5).map((star, i) => (
+          <span key={i} className="text-lg md:text-xl">★</span>
+        ))}
+      </div>
+
+      {/* Verified Client Badge */}
+      {verified && (
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full mb-6">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span className="text-emerald-400 font-extrabold text-[9px] tracking-wider uppercase">Verified Client</span>
+        </div>
+      )}
+
+      <div className="text-blue-500 text-3xl md:text-4xl mb-4 leading-none select-none">“</div>
+      <p className="text-zinc-300 text-base md:text-lg italic mb-8 font-medium leading-relaxed">
+        {quote}
+      </p>
+    </div>
+    
+    <div className="flex items-center gap-4 mt-auto pt-5 border-t border-white/5">
+      {logo && (
+        <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 overflow-hidden flex items-center justify-center p-1.5 shrink-0 group-hover:border-blue-500/20 transition-all">
+          <img 
+            src={logo} 
+            alt={`${name} logo`} 
+            className="max-w-full max-h-full object-contain rounded" 
+            referrerPolicy="no-referrer" 
+          />
+        </div>
+      )}
+      <div>
+        <h4 className="text-white font-black text-base md:text-lg tracking-tight">{name}</h4>
+        <p className="text-zinc-400 font-bold text-[10px] md:text-xs uppercase tracking-widest mt-1 leading-none">{role}</p>
+      </div>
     </div>
   </div>
 );
