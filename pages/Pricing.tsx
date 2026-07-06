@@ -1,7 +1,13 @@
 import React from 'react';
 import { BUSINESS_INFO } from '../constants';
+import { useSEO } from '../components/SEO';
 
 const Pricing: React.FC = () => {
+  useSEO({
+    title: "Affordable Website Pricing Delhi | Divyansh Web Services",
+    description: "Web design pricing packages for local shops, coaching centers, and clinics in Delhi. Standard package ₹3,999, Business package ₹7,999. No hidden charges."
+  });
+
   return (
     <div className="pt-[20px] md:pt-[20px] pb-16 md:pb-48 px-4 md:px-6 bg-[#0b0b0b] max-w-full overflow-x-hidden">
       <div className="container mx-auto max-w-6xl">

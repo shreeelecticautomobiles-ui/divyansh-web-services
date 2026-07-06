@@ -1,7 +1,13 @@
 import React from 'react';
 import { BUSINESS_INFO } from '../constants';
+import { useSEO } from '../components/SEO';
 
 const Services: React.FC = () => {
+  useSEO({
+    title: "Website Design Services in Delhi | Divyansh Web Services",
+    description: "Professional web development services in Delhi. We build starter single-page websites, multi-page business websites, and complete premium websites for local shops, coaching, and clinics."
+  });
+
   return (
     <div className="pt-[20px] md:pt-[20px] pb-16 md:pb-40 px-4 md:px-6 bg-[#0b0b0b] max-w-full overflow-x-hidden">
       <div className="container mx-auto max-w-6xl">

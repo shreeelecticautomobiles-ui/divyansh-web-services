@@ -1,8 +1,14 @@
 
 import React from 'react';
 import { BUSINESS_INFO } from '../constants';
+import { useSEO } from '../components/SEO';
 
 const Demos: React.FC = () => {
+  useSEO({
+    title: "Our Work & Client Websites | Divyansh Web Services",
+    description: "Check out real client websites designed for coaching centers, institutes, showrooms, and local shops in Delhi. See why local businesses trust our work."
+  });
+
   const demos = [
     {
       type: "EDUCATION",

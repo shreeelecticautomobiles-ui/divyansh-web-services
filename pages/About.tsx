@@ -1,8 +1,14 @@
 
 import React from 'react';
 import { BUSINESS_INFO } from '../constants';
+import { useSEO } from '../components/SEO';
 
 const About: React.FC = () => {
+  useSEO({
+    title: "About Divyansh Pandey | Delhi Web Designer",
+    description: "Learn more about Divyansh Pandey, a Delhi University student offering professional and affordable website development for small businesses in Delhi."
+  });
+
   return (
     <div className="pt-[20px] md:pt-[20px] pb-16 md:pb-24 px-4 md:px-6 bg-[#0b0b0b] max-w-full overflow-x-hidden">
       <div className="container mx-auto max-w-4xl">

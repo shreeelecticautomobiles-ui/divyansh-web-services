@@ -4,8 +4,14 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { BUSINESS_INFO, ROUTES } from '../constants';
 import HeroMockup from '../components/HeroMockup';
+import { useSEO } from '../components/SEO';
 
 const Home: React.FC = () => {
+  useSEO({
+    title: "Divyansh Web Services | Websites for Local Businesses in Delhi",
+    description: "Divyansh Web Services offers professional website design for local businesses in Delhi. Affordable websites for coaching centers, clinics, shops and showrooms. Call +91 93059 72687"
+  });
+
   return (
     <div className="relative overflow-hidden">
       {/* Hero Section */}

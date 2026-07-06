@@ -1,8 +1,18 @@
 {
+  "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/((?!sitemap.xml|robots.txt|llms.txt|mockup.webp|favicon.ico|favicon-32x32.png|favicon-16x16.png|apple-touch-icon.png|site.webmanifest|android-chrome-192x192.png|android-chrome-512x512.png|assets/).*)",
+      "source": "/sitemap.xml",
+      "destination": "/sitemap.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/robots.txt"
+    },
+    {
+      "source": "/((?!assets|.*\.).*)",
       "destination": "/index.html"
     }
   ]
 }
+

@@ -1,8 +1,14 @@
 
 import React, { useState } from 'react';
 import { BUSINESS_INFO } from '../constants';
+import { useSEO } from '../components/SEO';
 
 const Contact: React.FC = () => {
+  useSEO({
+    title: "Contact Divyansh Web Services | Get a Website in Delhi",
+    description: "Get a free consultation for your local business website in Delhi. Call +91 93059 72687 or fill out the contact form for coaching, clinics, or showrooms."
+  });
+
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
