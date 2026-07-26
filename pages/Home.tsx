@@ -200,6 +200,16 @@ const Home: React.FC = () => {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 w-full"
           >
             <TestimonialCard 
+              name="Raj Sir"
+              role="Founder - Raj Sir Delhi"
+              quote="Divyansh created an impressive and professional website for our institute in Delhi. Very prompt service and excellent support throughout."
+            />
+            <TestimonialCard 
+              name="Tara Sir"
+              role="Founder - Tara Sir English Classes"
+              quote="Our institute's website looks excellent on mobile and desktop. Students can easily view our courses and connect with us on WhatsApp."
+            />
+            <TestimonialCard 
               name="Shivek Pandita"
               role="Founder - Skill Mentor Academy"
               quote="Working with Divyansh was easy. He was responsive to feedback and delivered a clean, modern website that represents our institute well."
