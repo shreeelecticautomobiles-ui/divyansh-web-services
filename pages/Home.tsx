@@ -203,11 +203,13 @@ const Home: React.FC = () => {
               name="Raj Sir"
               role="Founder - Raj Sir Delhi"
               quote="Divyansh created an impressive and professional website for our institute in Delhi. Very prompt service and excellent support throughout."
+              logo="https://i.ibb.co/W4KGCBss/IMG-20260717-WA0011.jpg"
             />
             <TestimonialCard 
               name="Tara Sir"
               role="Founder - Tara Sir English Classes"
               quote="Our institute's website looks excellent on mobile and desktop. Students can easily view our courses and connect with us on WhatsApp."
+              logo="https://i.ibb.co/9ks1hVSZ/IMG-20260724-WA0022.jpg"
             />
             <TestimonialCard 
               name="Shivek Pandita"
