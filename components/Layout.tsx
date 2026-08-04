@@ -247,7 +247,20 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             </div>
           </div>
           
-          <div className="flex flex-col md:flex-row justify-between items-center pt-8 md:pt-12 border-t border-white/5 gap-6 md:gap-8">
+          <div className="w-full overflow-hidden select-none my-12 pt-8 border-t border-white/5 flex justify-center items-center">
+            <h2 
+              className="text-[9.5vw] sm:text-[11vw] md:text-[12vw] lg:text-[12.5vw] font-[900] tracking-tighter leading-none whitespace-nowrap text-transparent bg-clip-text bg-cover bg-center text-center uppercase transition-all duration-500 hover:scale-[1.01]"
+              style={{
+                backgroundImage: `url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&q=80&w=2000')`,
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent'
+              }}
+            >
+              DIVYANSH WEB SERVICES
+            </h2>
+          </div>
+
+          <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/5 gap-6 md:gap-8">
             <p className="text-[9px] md:text-[10px] text-zinc-400 font-black tracking-[0.3em] uppercase text-center md:text-left">
               © {new Date().getFullYear()} DIVYANSH WEB SERVICES. ALL RIGHTS RESERVED.
             </p>
