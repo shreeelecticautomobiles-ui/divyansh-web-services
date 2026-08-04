@@ -247,16 +247,21 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             </div>
           </div>
           
-          <div className="w-full overflow-hidden select-none my-12 pt-8 border-t border-white/5 flex justify-center items-center">
+          <div className="w-full overflow-hidden select-none my-8 md:my-12 pt-8 border-t border-white/5 flex flex-col justify-center items-center text-center">
             <h2 
-              className="text-[9.5vw] sm:text-[11vw] md:text-[12vw] lg:text-[12.5vw] font-[900] tracking-tighter leading-none whitespace-nowrap text-transparent bg-clip-text bg-cover bg-center text-center uppercase transition-all duration-500 hover:scale-[1.01]"
+              className="flex flex-col items-center justify-center text-center font-[900] tracking-tighter uppercase leading-[0.88] text-transparent bg-clip-text bg-cover bg-center transition-all duration-500 hover:scale-[1.01] px-2 w-full"
               style={{
                 backgroundImage: `url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&q=80&w=2000')`,
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent'
               }}
             >
-              DIVYANSH WEB SERVICES
+              <span className="text-[14vw] sm:text-[13vw] md:text-[12vw] lg:text-[11vw] block">
+                DIVYANSH
+              </span>
+              <span className="text-[9.5vw] sm:text-[9vw] md:text-[8.5vw] lg:text-[7.8vw] block mt-1 sm:mt-2">
+                WEB SERVICES
+              </span>
             </h2>
           </div>
 
