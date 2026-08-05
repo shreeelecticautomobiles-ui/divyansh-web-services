@@ -74,6 +74,13 @@ const Demos: React.FC = () => {
       tag: "Sample Design · Studio"
     },
     {
+      type: "RESTAURANT",
+      title: "The Spice Courtyard",
+      url: "https://the-spice-courtyard.vercel.app/",
+      image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1200",
+      tag: "Sample Design · Restaurant"
+    },
+    {
       type: "FITNESS",
       title: "Iron District Gym",
       url: "https://iron-district-chi.vercel.app/",
