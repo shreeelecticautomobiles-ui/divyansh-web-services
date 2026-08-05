@@ -11,6 +11,13 @@ const Demos: React.FC = () => {
 
   const demos = [
     {
+      type: "FINANCE",
+      title: "Novam Wealth",
+      url: "https://novamwealth.in/",
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200",
+      tag: "✅ Real Client · Finance"
+    },
+    {
       type: "EDUCATION",
       title: "Raj Sir Delhi",
       url: "https://www.rajsirdelhi.com/",
@@ -60,6 +67,20 @@ const Demos: React.FC = () => {
       tag: "✅ Real Client · Healthcare"
     },
     {
+      type: "STUDIO",
+      title: "The Velvet Shadow Studios",
+      url: "https://the-velvet-shadow-studios.vercel.app/",
+      image: "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&q=80&w=1200",
+      tag: "Sample Design · Studio"
+    },
+    {
+      type: "FITNESS",
+      title: "Iron District Gym",
+      url: "https://iron-district-chi.vercel.app/",
+      image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=1200",
+      tag: "Sample Design · Fitness"
+    },
+    {
       type: "FITNESS",
       title: "Powerzone Gym",
       url: "https://powerzone-gym.vercel.app/",
@@ -91,7 +112,7 @@ const Demos: React.FC = () => {
             OUR WORK<span className="text-blue-500">.</span>
           </h1>
           <p className="text-zinc-400 text-lg md:text-2xl font-semibold mb-6 leading-relaxed">
-            7 real client websites delivered in Delhi. Additional designs shown as samples.
+            8 real client websites delivered in Delhi. Additional designs shown as samples.
           </p>
           <p className="text-zinc-400 text-sm font-semibold">
             👇 Click on any project below to view the live website
