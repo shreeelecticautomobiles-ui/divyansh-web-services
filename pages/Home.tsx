@@ -5,6 +5,7 @@ import { motion } from 'motion/react';
 import { BUSINESS_INFO, ROUTES } from '../constants';
 import HeroMockup from '../components/HeroMockup';
 import { useSEO } from '../components/SEO';
+import { StickyStackingProjects } from '../components/motion/StickyStacking';
 
 const Home: React.FC = () => {
   useSEO({
@@ -13,7 +14,7 @@ const Home: React.FC = () => {
   });
 
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative overflow-x-clip">
       {/* Global Blue Motion Video Background (Home Page Only) */}
       <div className="fixed inset-0 z-0 pointer-events-none opacity-75">
         <video 
@@ -115,19 +116,33 @@ const Home: React.FC = () => {
       </section>
 
       {/* The Process Section */}
-      <section className="py-20 md:py-48 px-4 md:px-6 overflow-hidden max-w-full">
-        <div className="container mx-auto max-w-7xl">
-          <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
+      <section className="relative z-10 py-20 md:py-36 px-4 md:px-6 bg-[#06080d]/75 backdrop-blur-[2px] border-y border-white/10 overflow-hidden max-w-full">
+        {/* Subtle dark radial vignette for guaranteed text readability over the motion video */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,8,15,0.45)_0%,rgba(5,8,15,0.85)_100%)]" />
+
+        <div className="container mx-auto max-w-7xl relative z-10">
+          <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
             <div className="flex-1 text-center lg:text-left">
-              <h2 className="text-[10px] md:text-[11px] font-black text-blue-500 uppercase tracking-[0.4em] md:tracking-[0.5em] mb-6 md:mb-8">The Workflow</h2>
-              <h3 className="text-[clamp(1.8rem,6vw,4rem)] md:text-7xl font-black tracking-tighter text-white leading-tight lg:leading-none mb-8 md:mb-10">From Idea to <br className="hidden lg:block"/>Impact in 4 Steps.</h3>
-              <p className="text-zinc-300 text-lg md:text-xl font-medium leading-relaxed max-w-lg mb-10 md:mb-12 mx-auto lg:mx-0">
+              <h2 className="text-xs md:text-sm font-black text-blue-400 uppercase tracking-[0.35em] mb-5 md:mb-6">
+                The Workflow
+              </h2>
+              <h3 className="text-[clamp(2rem,6vw,4.25rem)] md:text-6xl xl:text-7xl font-black tracking-tight text-white leading-[1.05] mb-6 md:mb-8 text-balance drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]">
+                From Idea to <br className="hidden lg:block" />
+                Impact in <span className="text-blue-400">4 Steps.</span>
+              </h3>
+              <p className="text-zinc-200 text-lg md:text-xl font-medium leading-relaxed max-w-lg mb-8 md:mb-10 mx-auto lg:mx-0">
                 I map out, design, and launch your customized business website, ensuring everything is handled while you focus on operations.
               </p>
-              <Link to={ROUTES.pricing} className="inline-block text-blue-500 font-black text-xs md:text-sm uppercase tracking-widest hover:text-white transition-colors">See Pricing Details →</Link>
+              <Link
+                to={ROUTES.pricing}
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-blue-600/20 border border-blue-400/40 text-blue-300 font-bold text-sm uppercase tracking-wider hover:bg-blue-600 hover:text-white hover:border-blue-500 transition-all duration-200 whitespace-nowrap"
+              >
+                <span>See Pricing Details</span>
+                <span aria-hidden="true">→</span>
+              </Link>
             </div>
             
-            <div className="flex-1 grid grid-cols-1 gap-8 md:gap-10 w-full px-2 sm:px-0">
+            <div className="flex-1 grid grid-cols-1 gap-4 md:gap-5 w-full px-1 sm:px-0">
               <ProcessStep num="01" title="We Talk" desc="You tell me about your business, your services, and what you need." />
               <ProcessStep num="02" title="I Design" desc="I build your complete website with your content, photos, and branding." />
               <ProcessStep num="03" title="You Review" desc="I share a preview. You give feedback. I make changes." />
@@ -135,6 +150,16 @@ const Home: React.FC = () => {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Featured Projects - Sticky Stacking Motion Cards Section */}
+      <section id="projects" className="relative z-10 max-w-full overflow-x-clip">
+        <StickyStackingProjects 
+          title="FEATURED WORK"
+          subtitle="Explore interactive client project decks delivered across Delhi"
+          badge="Delhi Web Services Portfolio"
+          showFilters={true}
+        />
       </section>
 
       {/* Testimonials Section */}
@@ -282,11 +307,17 @@ const TrustCard = ({ icon, title, desc }: { icon: string, title: string, desc: s
 );
 
 const ProcessStep = ({ num, title, desc }: { num: string, title: string, desc: string }) => (
-  <div className="flex gap-6 md:gap-10 items-start group">
-    <div className="text-lg md:text-xl font-black text-zinc-300 tracking-widest pt-1 group-hover:text-blue-500 transition-colors">{num}</div>
+  <div className="flex gap-5 md:gap-7 items-start group p-5 md:p-6 rounded-2xl bg-zinc-950/85 backdrop-blur-md border border-white/15 hover:border-blue-400/60 hover:bg-zinc-900/90 transition-all duration-200 shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
+    <div className="text-xl md:text-2xl font-black text-blue-400 tabular-nums tracking-wider pt-0.5 shrink-0 min-w-[2.25rem] group-hover:text-blue-300 transition-colors">
+      {num}
+    </div>
     <div>
-      <h4 className="text-xl md:text-2xl font-black text-white mb-2 md:mb-3 tracking-tight group-hover:text-blue-400 transition-colors">{title}</h4>
-      <p className="text-zinc-300 text-base md:text-lg font-medium leading-relaxed">{desc}</p>
+      <h4 className="text-xl md:text-2xl font-black text-white mb-1.5 tracking-tight group-hover:text-blue-300 transition-colors">
+        {title}
+      </h4>
+      <p className="text-zinc-200 text-base md:text-lg font-medium leading-relaxed">
+        {desc}
+      </p>
     </div>
   </div>
 );
