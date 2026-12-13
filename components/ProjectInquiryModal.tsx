@@ -88,7 +88,6 @@ export const sendInquiryEmail = async (data: InquiryFormData) => {
     'Already Has Website': websiteInfo,
     _subject: `New Project Inquiry from ${data.name.trim()}${data.brandName.trim() ? ` (${data.brandName.trim()})` : ''}`,
     _replyto: data.email.trim(),
-    _cc: 'hello@divyanshwebservices.in',
     _template: 'table',
     _captcha: 'false',
   };

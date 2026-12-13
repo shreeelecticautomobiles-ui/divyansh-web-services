@@ -90,10 +90,10 @@ const Contact: React.FC = () => {
           <div className="brutal-card brutal-card-hover rounded-[28px] p-9 sm:p-11 md:p-14 flex flex-col items-center justify-center text-center">
             <p className="type-label text-[#FF4D00] mb-4">EMAIL ME</p>
             <a
-              href="mailto:hello@divyanshwebservices.in"
+              href={`mailto:${BUSINESS_INFO.email}`}
               className="font-body text-xl sm:text-2xl md:text-[1.7rem] font-bold text-[#111111] border-b-2 border-[#111111]/30 hover:border-[#FF4D00] hover:text-[#FF4D00] pb-1 transition-colors break-all"
             >
-              hello@divyanshwebservices.in
+              {BUSINESS_INFO.email}
             </a>
           </div>
 

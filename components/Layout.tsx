@@ -31,6 +31,12 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     return () => window.clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [location.pathname, location.search]);
+
   const openMenu = () => {
     scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
     document.body.style.overflow = 'hidden';
