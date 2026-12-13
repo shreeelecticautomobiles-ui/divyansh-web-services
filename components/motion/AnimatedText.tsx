@@ -7,11 +7,11 @@ interface AnimatedTextProps {
 }
 
 const Character: React.FC<{ char: string; progress: any; range: [number, number] }> = ({ char, progress, range }) => {
-  const opacity = useTransform(progress, range, [0.25, 1]);
+  const opacity = useTransform(progress, range, [0.2, 1]);
   return (
     <span className="relative inline-block">
-      <span className="opacity-20 select-none">{char === ' ' ? '\u00A0' : char}</span>
-      <motion.span style={{ opacity }} className="absolute left-0 top-0 text-white font-medium">
+      <span className="opacity-20 text-[#111111] select-none">{char === ' ' ? '\u00A0' : char}</span>
+      <motion.span style={{ opacity }} className="absolute left-0 top-0 text-[#111111]">
         {char === ' ' ? '\u00A0' : char}
       </motion.span>
     </span>

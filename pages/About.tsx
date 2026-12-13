@@ -1,69 +1,165 @@
-
 import React from 'react';
 import { BUSINESS_INFO } from '../constants';
 import { useSEO } from '../components/SEO';
+import { StatsCounterBand } from '../components/StatsCounterBand';
 
 const About: React.FC = () => {
   useSEO({
-    title: "About Divyansh Pandey | Delhi Web Designer",
-    description: "Learn more about Divyansh Pandey, a Delhi University student offering professional and affordable website development for small businesses in Delhi."
+    title: 'About Divyansh Pandey | Delhi Web Designer',
+    description:
+      'Meet Divyansh Pandey, founder of Divyansh Web Services — an independent web designer and developer in Delhi helping small businesses build a strong online presence.',
   });
 
   return (
-    <div className="pt-[20px] md:pt-[20px] pb-16 md:pb-24 px-4 md:px-6 bg-[#0b0b0b] max-w-full overflow-x-hidden">
-      <div className="container mx-auto max-w-4xl">
-        <h1 className="text-[clamp(2.5rem,8vw,4rem)] md:text-6xl font-black text-white mb-10 tracking-tight text-center sm:text-left">Who I Am.</h1>
-        
-        <div className="prose prose-invert prose-lg text-zinc-400 space-y-8 max-w-none font-medium">
-          <p className="text-lg md:text-xl leading-relaxed text-center sm:text-left px-2">
-            My name is Divyansh Pandey. I am a Delhi University student who builds professional websites for local businesses in Delhi. I started this because I saw how many small businesses — coaching institutes, clinics, shops — were losing customers simply because they had no website or a bad one. I build fast, affordable, mobile-friendly websites that help you get more calls and WhatsApp inquiries. No technical knowledge needed from your side. You focus on your business — I handle the website.
-          </p>
-          
-          <div className="bg-zinc-900 p-6 md:p-10 rounded-2xl md:rounded-3xl border border-zinc-800 my-8 md:my-16 shadow-2xl w-full">
-            <h3 className="text-xl md:text-2xl font-bold text-white mb-6 md:mb-8 tracking-tight text-center sm:text-left">What I Promise You:</h3>
+    <div className="pt-12 md:pt-16 pb-20 md:pb-32 bg-dot-grid text-[#111111] max-w-full overflow-x-clip">
+      {/* =====================================================================
+          HERO SPLIT — DP Monogram Block + "Hey! I am Divyansh" Intro
+          ===================================================================== */}
+      <section className="container mx-auto max-w-6xl px-5 sm:px-8 mb-16 md:mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left Column: Bold Vermilion Orange "DP" Monogram Card */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div
+              className="w-full max-w-[420px] aspect-[4/4.2] bg-[#FF4D00] border-2 border-[#111111] shadow-[8px_8px_0px_#111111] rounded-[36px] flex items-center justify-center relative overflow-hidden select-none"
+              aria-label="Divyansh Pandey Monogram DP"
+            >
+              <span className="font-display text-[8.5rem] sm:text-[10rem] md:text-[11rem] leading-none tracking-[-0.04em] text-[#BF3600] uppercase">
+                DP
+              </span>
+            </div>
+          </div>
+
+          {/* Right Column: Founder Bio, Signature & Social Icons */}
+          <div className="lg:col-span-7 text-left animate-fade-up">
+            <p className="type-eyebrow mb-3">Founder · Divyansh Web Services</p>
+            <h1 className="type-hero mb-6">
+              Hey! I am <span className="text-[#FF4D00]">Divyansh</span>
+            </h1>
+
+            <div className="space-y-5 max-w-2xl mb-8">
+              <p className="type-lead text-[#1F1D1A]">
+                I&apos;m the founder of Divyansh Web Services, an independent web designer and developer passionate about building meaningful digital experiences. I started this journey with a simple belief: every business deserves a professional online presence, regardless of its size.
+              </p>
+              <p className="type-body text-[#2B2825] text-base md:text-[1.0625rem]">
+                For me, a website isn&apos;t just about how it looks. It&apos;s about the impression it creates, the trust it builds, and the opportunities it can open.
+              </p>
+            </div>
+
+            {/* Founder Signature */}
+            <div className="mb-7">
+              <img
+                src="https://i.ibb.co/3m4Xzz6q/signature.png"
+                alt="Signature of Divyansh Pandey"
+                referrerPolicy="no-referrer"
+                className="h-16 sm:h-20 w-auto object-contain select-none"
+              />
+            </div>
+
+            {/* Social Buttons */}
+            <div className="flex items-center gap-3.5">
+              <a
+                href={`https://wa.me/${BUSINESS_INFO.whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Connect on LinkedIn"
+                className="w-12 h-12 rounded-full bg-white border-2 border-[#111111] shadow-[3px_3px_0px_#111111] flex items-center justify-center text-[#111111] hover:bg-[#FFC72C] hover:-translate-y-0.5 transition-all"
+              >
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+                </svg>
+              </a>
+              <a
+                href={`https://wa.me/${BUSINESS_INFO.whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Follow on Instagram"
+                className="w-12 h-12 rounded-full bg-white border-2 border-[#111111] shadow-[3px_3px_0px_#111111] flex items-center justify-center text-[#111111] hover:bg-[#FFC72C] hover:-translate-y-0.5 transition-all"
+              >
+                <svg
+                  className="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Full-Width Animated Counter Band */}
+      <div className="mb-16 md:mb-20">
+        <StatsCounterBand />
+      </div>
+
+      {/* Guarantee & CTA */}
+      <div className="container mx-auto max-w-4xl px-5 sm:px-8">
+        <div className="space-y-10">
+          <div className="brutal-card p-7 md:p-10 rounded-[30px] w-full">
+            <p className="type-eyebrow mb-2">My Guarantee</p>
+            <h2 className="type-card-title text-[#111111] mb-7">What I Promise You</h2>
             <ul className="space-y-6">
               <li className="flex gap-4 items-start">
-                <span className="bg-blue-600/10 text-blue-500 p-2 rounded-lg flex-shrink-0 mt-1">
-                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                <span className="font-display text-lg text-[#FF4D00] tabular-nums pt-0.5 shrink-0 min-w-[2.25rem]">
+                  01
                 </span>
-                <span className="text-base md:text-lg leading-relaxed"><strong className="text-white">Fast Delivery:</strong> Most websites are ready within 3 to 7 days.</span>
+                <p className="type-body text-[#2B2825]">
+                  <strong className="text-[#111111] font-extrabold">Fast Delivery:</strong> Most websites are designed, reviewed, and live within 3 to 7 days.
+                </p>
               </li>
               <li className="flex gap-4 items-start">
-                <span className="bg-blue-600/10 text-blue-500 p-2 rounded-lg flex-shrink-0 mt-1">
-                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A10.003 10.003 0 0011.69 11m4.39 4.39a10.014 10.014 0 01-4.39-4.39M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                <span className="font-display text-lg text-[#FF4D00] tabular-nums pt-0.5 shrink-0 min-w-[2.25rem]">
+                  02
                 </span>
-                <span className="text-base md:text-lg leading-relaxed"><strong className="text-white">Local Synergy:</strong> Being in Delhi means I can discuss your vision easily. I am not an agency; I am local and always available.</span>
+                <p className="type-body text-[#2B2825]">
+                  <strong className="text-[#111111] font-extrabold">Small Business Focus:</strong> Being based in Delhi means we can discuss your goals easily. I am not a distant agency — I work directly with small business owners and stay reachable.
+                </p>
               </li>
               <li className="flex gap-4 items-start">
-                <span className="bg-blue-600/10 text-blue-500 p-2 rounded-lg flex-shrink-0 mt-1">
-                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                <span className="font-display text-lg text-[#FF4D00] tabular-nums pt-0.5 shrink-0 min-w-[2.25rem]">
+                  03
                 </span>
-                <span className="text-base md:text-lg leading-relaxed"><strong className="text-white">Zero Tension:</strong> You don't need to know anything technical. Just share your business details — I handle everything else.</span>
+                <p className="type-body text-[#2B2825]">
+                  <strong className="text-[#111111] font-extrabold">Zero Tension:</strong> You do not need to know anything technical. Just share your business details and photos — I handle everything else.
+                </p>
               </li>
             </ul>
           </div>
 
-          <p className="text-base md:text-lg text-center sm:text-left px-2 leading-relaxed">
-            I don't disappear after delivery. If something needs fixing, I am available on WhatsApp.
+          <p className="type-body text-[#2B2825]">
+            I do not disappear after delivery. Whenever you need an update or quick adjustment, I am available directly on WhatsApp.
           </p>
-          
-          <div className="pt-12 md:pt-16 border-t border-zinc-900 px-2">
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 md:mb-6 tracking-tight text-center sm:text-left">Let's Talk About Your Website.</h3>
-            <p className="mb-8 md:mb-10 text-zinc-400 text-center sm:text-left text-sm md:text-base leading-relaxed">WhatsApp me or call directly — I'll reply within a few hours.</p>
-            <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full max-w-md md:max-w-none mx-auto sm:mx-0">
-               <a 
-                href="tel:+919305972687" 
-                aria-label="Call +91 93059 72687"
-                className="w-full sm:w-auto px-6 md:px-10 py-4 bg-zinc-900 text-white rounded-xl font-black shadow-lg hover:bg-zinc-800 transition border border-zinc-800 flex items-center justify-center gap-3 text-center"
+
+          <div className="bg-[#FFC72C] border-2 border-[#111111] shadow-[8px_8px_0px_#111111] rounded-[32px] p-8 md:p-10">
+            <p className="type-label mb-2">Get in Touch</p>
+            <h2 className="type-section-title text-[#111111] mb-4">
+              Let&apos;s Talk About Your Website.
+            </h2>
+            <p className="type-lead text-[#111111] mb-8">
+              WhatsApp me or call directly — I reply within a few hours.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md sm:max-w-none">
+              <a
+                href={`tel:${BUSINESS_INFO.phone}`}
+                aria-label={`Call ${BUSINESS_INFO.phone}`}
+                className="brutal-btn-secondary type-btn w-full sm:w-auto px-8 py-4 text-center"
               >
-                📞 Voice Call
+                Call {BUSINESS_INFO.phone}
               </a>
-              <a 
-                href="https://wa.me/919305972687" 
+              <a
+                href={`https://wa.me/${BUSINESS_INFO.whatsapp}`}
                 aria-label="Chat on WhatsApp with Divyansh"
-                className="w-full sm:w-auto px-6 md:px-10 py-4 bg-blue-600 text-white rounded-xl font-black shadow-[0_0_20px_rgba(37,99,235,0.3)] hover:bg-blue-500 transition flex items-center justify-center gap-3 text-center"
+                className="brutal-btn-primary type-btn w-full sm:w-auto px-8 py-4 text-center"
               >
-                💬 WhatsApp Chat
+                Chat on WhatsApp
               </a>
             </div>
           </div>
