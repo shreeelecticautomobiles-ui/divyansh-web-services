@@ -110,7 +110,7 @@ export const WorkBrowserGrid: React.FC<WorkBrowserGridProps> = ({
     >
       <div className="container mx-auto max-w-7xl">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-14">
+        <div className="mb-10 md:mb-14">
           <div className="max-w-3xl">
             <p className="font-body text-xs font-extrabold uppercase tracking-[0.16em] text-[#FF4D00] mb-3">
               {eyebrow}
@@ -128,16 +128,6 @@ export const WorkBrowserGrid: React.FC<WorkBrowserGridProps> = ({
             )}
             <p className="type-lead text-[#D6CFC5]">{subtitle}</p>
           </div>
-
-          {showViewAllLink && (
-            <Link
-              to={ROUTES.demos}
-              className="brutal-btn-orange type-btn px-6 py-3.5 text-xs self-start md:self-auto shrink-0"
-            >
-              <span>View All {PORTFOLIO_PROJECTS.length} Websites</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          )}
         </div>
 
         {/* Category Filter Tabs */}
@@ -303,6 +293,19 @@ export const WorkBrowserGrid: React.FC<WorkBrowserGridProps> = ({
             );
           })}
         </div>
+
+        {/* Centered CTA Below Work Cards */}
+        {showViewAllLink && (
+          <div className="mt-12 md:mt-14 flex justify-center">
+            <Link
+              to={ROUTES.demos}
+              className="brutal-btn-orange type-btn px-8 py-4 text-sm"
+            >
+              <span>See All Our Work</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );
