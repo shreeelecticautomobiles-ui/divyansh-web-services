@@ -238,8 +238,8 @@ export const WorkBrowserGrid: React.FC<WorkBrowserGridProps> = ({
                           </p>
                         </div>
                         <div>
-                          <p className="font-body text-xs font-extrabold text-white leading-tight">
-                            Delhi
+                          <p className="font-body text-xs font-extrabold text-white leading-tight truncate">
+                            {project.region || 'Delhi'}
                           </p>
                           <p className="font-body text-[10px] text-white/55 leading-tight mt-0.5">
                             region

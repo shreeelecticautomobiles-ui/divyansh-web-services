@@ -2,8 +2,10 @@ import React from 'react';
 import { BUSINESS_INFO } from '../constants';
 import { useSEO } from '../components/SEO';
 import { StatsCounterBand } from '../components/StatsCounterBand';
+import { useInquiryModal } from '../components/ProjectInquiryModal';
 
 const About: React.FC = () => {
+  const { openInquiryModal } = useInquiryModal();
   useSEO({
     title: 'About Divyansh Pandey | Delhi Web Designer',
     description:
@@ -147,19 +149,19 @@ const About: React.FC = () => {
               WhatsApp me or call directly — I reply within a few hours.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md sm:max-w-none">
+              <button
+                type="button"
+                onClick={() => openInquiryModal()}
+                className="brutal-btn-primary type-btn w-full sm:w-auto px-8 py-4 text-center cursor-pointer"
+              >
+                Start a Project
+              </button>
               <a
                 href={`tel:${BUSINESS_INFO.phone}`}
                 aria-label={`Call ${BUSINESS_INFO.phone}`}
                 className="brutal-btn-secondary type-btn w-full sm:w-auto px-8 py-4 text-center"
               >
                 Call {BUSINESS_INFO.phone}
-              </a>
-              <a
-                href={`https://wa.me/${BUSINESS_INFO.whatsapp}`}
-                aria-label="Chat on WhatsApp with Divyansh"
-                className="brutal-btn-primary type-btn w-full sm:w-auto px-8 py-4 text-center"
-              >
-                Chat on WhatsApp
               </a>
             </div>
           </div>

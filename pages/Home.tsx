@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { Plus } from 'lucide-react';
 import { BUSINESS_INFO, ROUTES } from '../constants';
 import { useSEO } from '../components/SEO';
 import { StatsCounterBand } from '../components/StatsCounterBand';
 import { WorkBrowserGrid } from '../components/WorkBrowserGrid';
+import { useInquiryModal } from '../components/ProjectInquiryModal';
 import { PORTFOLIO_PROJECTS } from '../data/projectsData';
 
 const HERO_SLIDES = [
@@ -33,33 +33,14 @@ const TICKER_ITEMS = [
 ];
 
 const HOME_WORK_PROJECTS = [
-  PORTFOLIO_PROJECTS[1], // RAJ SIR DELHI
-  PORTFOLIO_PROJECTS[2], // TARA SIR ENGLISH
-  PORTFOLIO_PROJECTS[7], // SKILL MENTOR ACADEMY
-];
-
-const FAQS = [
-  {
-    q: 'Do I have to pay monthly hosting or maintenance fees?',
-    a: 'No. Hosting is 100% free forever. You only pay the one-time website fee (₹3,999–₹12,999) plus your own domain name (~₹500–₹800/year directly to the registrar).',
-  },
-  {
-    q: 'How fast will my website actually go live?',
-    a: 'Starter single-page sites launch in 3 days. Business multi-page sites launch in 5 to 7 days. You get a live preview link to review before we publish.',
-  },
-  {
-    q: 'How does payment work?',
-    a: 'Simple 50/50 split: 50% upfront to start your build, and the remaining 50% only after your website is ready and you have reviewed and approved it.',
-  },
-  {
-    q: 'Do I need technical knowledge or photos ready?',
-    a: 'Not at all. Just send your business details, services, and whatever photos you have on WhatsApp — I handle layout, copy cleanup, mobile setup, and launch.',
-  },
+  PORTFOLIO_PROJECTS[0], // NIVORA WORKFORCE
+  PORTFOLIO_PROJECTS[1], // DANCE WITH DEV
+  PORTFOLIO_PROJECTS[3], // RAJ SIR DELHI
 ];
 
 const Home: React.FC = () => {
   const [heroSlide, setHeroSlide] = useState(0);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const { openInquiryModal } = useInquiryModal();
 
   useSEO({
     title: 'Divyansh Web Services | Websites for Small Businesses in Delhi',
@@ -153,12 +134,13 @@ const Home: React.FC = () => {
 
             {/* Dual Signature Pill CTAs */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-5 max-w-md sm:max-w-none">
-              <a
-                href={`https://wa.me/${BUSINESS_INFO.whatsapp}`}
-                className="brutal-btn-primary type-btn px-8 py-4 text-sm text-center"
+              <button
+                type="button"
+                onClick={() => openInquiryModal()}
+                className="brutal-btn-primary type-btn px-8 py-4 text-sm text-center cursor-pointer"
               >
                 Start a Project
-              </a>
+              </button>
               <Link
                 to={ROUTES.demos}
                 className="brutal-btn-secondary type-btn px-8 py-4 text-sm text-center"
@@ -166,15 +148,6 @@ const Home: React.FC = () => {
                 See Our Work
               </Link>
             </div>
-
-            {/* Quiet Unboxed Proof Line */}
-            <p className="font-body text-xs sm:text-sm font-bold text-[#4A4640] mt-7 flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span>8+ Real Delhi Clients</span>
-              <span aria-hidden="true" className="text-[#FF4D00]">·</span>
-              <span className="tabular-nums">Starting at ₹3,999</span>
-              <span aria-hidden="true" className="text-[#FF4D00]">·</span>
-              <span>Free Hosting Included</span>
-            </p>
           </div>
 
           {/* Bottom-Right Interactive Circular Rotating Stamp Badge */}
@@ -203,22 +176,19 @@ const Home: React.FC = () => {
                   </textPath>
                 </text>
               </svg>
-              <a
-                href={`https://wa.me/${BUSINESS_INFO.whatsapp}`}
-                aria-label="Start a project on WhatsApp"
-                className="absolute w-14 h-14 rounded-full bg-[#FF4D00] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] flex items-center justify-center transition-transform hover:scale-110"
+              <button
+                type="button"
+                onClick={() => openInquiryModal()}
+                aria-label="Open project inquiry form"
+                className="absolute w-14 h-14 rounded-full bg-[#FF4D00] border-2 border-[#111111] shadow-[3px_3px_0px_#111111] flex items-center justify-center overflow-hidden transition-transform hover:scale-110 cursor-pointer"
               >
-                <svg
-                  className="w-6 h-6 text-white"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                >
-                  <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" />
-                </svg>
-              </a>
+                <img
+                  src="https://i.ibb.co/8FH7y5P/Bold-Orange-DW-App-Icon.png"
+                  alt="Divyansh Web Services"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              </button>
               <span className="absolute -top-1 right-2 w-4 h-4 rounded-full bg-[#FFC72C] border-2 border-[#111111]" />
             </div>
           </div>
@@ -297,13 +267,14 @@ const Home: React.FC = () => {
                 </ul>
               </div>
 
-              <a
-                href={`https://wa.me/${BUSINESS_INFO.whatsapp}?text=${encodeURIComponent('Hi Divyansh, I would like to discuss Web Design requirements for my business.')}`}
-                className="brutal-btn-primary type-btn w-full py-3.5 px-5 text-xs"
+              <button
+                type="button"
+                onClick={() => openInquiryModal('Website')}
+                className="brutal-btn-primary type-btn w-full py-3.5 px-5 text-xs cursor-pointer"
               >
                 <span aria-hidden="true">↳</span>
                 <span>Discuss Your Requirements</span>
-              </a>
+              </button>
             </div>
 
             {/* Pillar 02: Development (Sunbeam Yellow Highlight Card) */}
@@ -339,13 +310,14 @@ const Home: React.FC = () => {
                 </ul>
               </div>
 
-              <a
-                href={`https://wa.me/${BUSINESS_INFO.whatsapp}?text=${encodeURIComponent('Hi Divyansh, I would like to discuss Web Development requirements for my business.')}`}
-                className="brutal-btn-primary type-btn w-full py-3.5 px-5 text-xs"
+              <button
+                type="button"
+                onClick={() => openInquiryModal('Website')}
+                className="brutal-btn-primary type-btn w-full py-3.5 px-5 text-xs cursor-pointer"
               >
                 <span aria-hidden="true">↳</span>
                 <span>Discuss Your Requirements</span>
-              </a>
+              </button>
             </div>
 
             {/* Pillar 03: Brand Identity (Charcoal Inverted Card) */}
@@ -384,13 +356,14 @@ const Home: React.FC = () => {
                 </ul>
               </div>
 
-              <a
-                href={`https://wa.me/${BUSINESS_INFO.whatsapp}?text=${encodeURIComponent('Hi Divyansh, I would like to discuss Brand Identity requirements for my business.')}`}
-                className="brutal-btn-orange type-btn w-full py-3.5 px-5 text-xs"
+              <button
+                type="button"
+                onClick={() => openInquiryModal('Logo & Branding')}
+                className="brutal-btn-orange type-btn w-full py-3.5 px-5 text-xs cursor-pointer"
               >
                 <span aria-hidden="true">↳</span>
                 <span>Discuss Your Requirements</span>
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -598,69 +571,9 @@ const Home: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          8. INTERACTIVE FAQ — Straight Answers
+          8. FINAL CTA — High-Impact Sunbeam Yellow Banner
           ===================================================================== */}
-      <section className="relative z-10 py-20 md:py-24 px-5 sm:px-8 bg-dot-grid border-b-2 border-[#111111]">
-        <div className="container mx-auto max-w-4xl">
-          <div className="text-center mb-12">
-            <p className="type-eyebrow mb-3">Quick Answers</p>
-            <h2 className="type-section-title">
-              Questions People <span className="text-[#FF4D00]">Actually Ask.</span>
-            </h2>
-          </div>
-
-          <div className="space-y-4">
-            {FAQS.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div
-                  key={item.q}
-                  className="bg-white border-2 border-[#111111] shadow-[4px_4px_0px_#111111] rounded-2xl overflow-hidden"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
-                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-[#FAF6F0] transition-colors"
-                  >
-                    <span className="font-display text-base sm:text-lg text-[#111111] uppercase tracking-tight">
-                      {item.q}
-                    </span>
-                    <span
-                      className={`w-8 h-8 rounded-full border-2 border-[#111111] flex items-center justify-center shrink-0 transition-all duration-200 ${
-                        isOpen ? 'bg-[#FF4D00] text-white rotate-45' : 'bg-[#FFC72C] text-[#111111]'
-                      }`}
-                    >
-                      <Plus className="w-4 h-4 stroke-[3]" />
-                    </span>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-6 pb-5 pt-1 border-t-2 border-[#111111]/10">
-                          <p className="type-body text-[#2B2825]">{item.a}</p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          9. FINAL CTA — High-Impact Sunbeam Yellow Banner
-          ===================================================================== */}
-      <section className="relative z-10 py-16 md:py-24 px-5 sm:px-8 bg-[#FAF6F0]">
+      <section className="relative z-10 py-16 md:py-24 px-5 sm:px-8 bg-dot-grid">
         <div className="container mx-auto max-w-5xl">
           <div className="bg-[#FFC72C] border-2 border-[#111111] shadow-[8px_8px_0px_#111111] rounded-[32px] md:rounded-[40px] p-8 sm:p-12 md:p-16 text-center">
             <p className="font-body text-xs font-extrabold uppercase tracking-[0.16em] text-[#111111] mb-4">
@@ -674,12 +587,13 @@ const Home: React.FC = () => {
               Most small businesses in Delhi lose customers because they have no website or an outdated one. Let&apos;s fix that this week.
             </p>
             <div className="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-5 w-full max-w-md sm:max-w-none mx-auto">
-              <a
-                href={`https://wa.me/${BUSINESS_INFO.whatsapp}`}
-                className="brutal-btn-primary type-btn w-full sm:w-auto px-8 py-4 text-sm text-center"
+              <button
+                type="button"
+                onClick={() => openInquiryModal()}
+                className="brutal-btn-primary type-btn w-full sm:w-auto px-8 py-4 text-sm text-center cursor-pointer"
               >
-                Start a Project on WhatsApp
-              </a>
+                Start a Project
+              </button>
               <a
                 href={`tel:${BUSINESS_INFO.phone}`}
                 className="brutal-btn-secondary type-btn w-full sm:w-auto px-8 py-4 text-sm text-center"

@@ -1,9 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BUSINESS_INFO, ROUTES } from '../constants';
+import { ROUTES } from '../constants';
 import { useSEO } from '../components/SEO';
+import { useInquiryModal } from '../components/ProjectInquiryModal';
 
 const Services: React.FC = () => {
+  const { openInquiryModal } = useInquiryModal();
+
   useSEO({
     title: 'Website Design, Development & Brand Identity Services in Delhi | Divyansh Web Services',
     description:
@@ -61,15 +64,14 @@ const Services: React.FC = () => {
               </ul>
             </div>
 
-            <a
-              href={`https://wa.me/${BUSINESS_INFO.whatsapp}?text=${encodeURIComponent(
-                'Hi Divyansh, I would like to discuss Web Design requirements for my business.'
-              )}`}
-              className="brutal-btn-primary type-btn w-full py-4 px-5 text-xs"
+            <button
+              type="button"
+              onClick={() => openInquiryModal('Website')}
+              className="brutal-btn-primary type-btn w-full py-4 px-5 text-xs cursor-pointer"
             >
               <span aria-hidden="true">↳</span>
               <span>Discuss Your Requirements</span>
-            </a>
+            </button>
           </div>
 
           {/* Pillar 02: Development (Sunbeam Yellow Highlight Card) */}
@@ -105,15 +107,14 @@ const Services: React.FC = () => {
               </ul>
             </div>
 
-            <a
-              href={`https://wa.me/${BUSINESS_INFO.whatsapp}?text=${encodeURIComponent(
-                'Hi Divyansh, I would like to discuss Web Development requirements for my business.'
-              )}`}
-              className="brutal-btn-primary type-btn w-full py-4 px-5 text-xs"
+            <button
+              type="button"
+              onClick={() => openInquiryModal('Website')}
+              className="brutal-btn-primary type-btn w-full py-4 px-5 text-xs cursor-pointer"
             >
               <span aria-hidden="true">↳</span>
               <span>Discuss Your Requirements</span>
-            </a>
+            </button>
           </div>
 
           {/* Pillar 03: Brand Identity (Charcoal Inverted Card) */}
@@ -152,15 +153,14 @@ const Services: React.FC = () => {
               </ul>
             </div>
 
-            <a
-              href={`https://wa.me/${BUSINESS_INFO.whatsapp}?text=${encodeURIComponent(
-                'Hi Divyansh, I would like to discuss Brand Identity requirements for my business.'
-              )}`}
-              className="brutal-btn-orange type-btn w-full py-4 px-5 text-xs"
+            <button
+              type="button"
+              onClick={() => openInquiryModal('Logo & Branding')}
+              className="brutal-btn-orange type-btn w-full py-4 px-5 text-xs cursor-pointer"
             >
               <span aria-hidden="true">↳</span>
               <span>Discuss Your Requirements</span>
-            </a>
+            </button>
           </div>
         </div>
 
@@ -176,12 +176,13 @@ const Services: React.FC = () => {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 shrink-0 w-full sm:w-auto">
-            <a
-              href={`https://wa.me/${BUSINESS_INFO.whatsapp}`}
-              className="brutal-btn-primary type-btn px-7 py-3.5 text-xs text-center"
+            <button
+              type="button"
+              onClick={() => openInquiryModal()}
+              className="brutal-btn-primary type-btn px-7 py-3.5 text-xs text-center cursor-pointer"
             >
-              Chat on WhatsApp
-            </a>
+              Start a Project
+            </button>
             <Link
               to={ROUTES.demos}
               className="brutal-btn-secondary type-btn px-7 py-3.5 text-xs text-center"

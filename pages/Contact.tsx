@@ -1,47 +1,16 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { BUSINESS_INFO } from '../constants';
 import { useSEO } from '../components/SEO';
+import { InquiryFormSteps, useInquiryModal } from '../components/ProjectInquiryModal';
 
 const Contact: React.FC = () => {
+  const { openInquiryModal } = useInquiryModal();
+
   useSEO({
     title: 'Contact Divyansh Web Services | Get a Website in Delhi',
     description:
-      'Get a free consultation for your small business website in Delhi. Call +91 93059 72687 or fill out the contact form for coaching, clinics, or showrooms.',
+      'Get a free consultation for your small business website in Delhi. Call +91 93059 72687 or complete the quick 5-step contact form for coaching, clinics, or showrooms.',
   });
-
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setError(null);
-
-    const form = e.currentTarget;
-    const formData = new FormData(form);
-
-    try {
-      const response = await fetch('https://formspree.io/f/xyzabc123', {
-        method: 'POST',
-        body: formData,
-        headers: {
-          Accept: 'application/json',
-        },
-      });
-
-      if (response.ok) {
-        setIsSubmitted(true);
-        form.reset();
-      } else {
-        setError('Something went wrong. Please try again or WhatsApp me directly.');
-      }
-    } catch (err) {
-      setError('Failed to send. Please try again or WhatsApp me directly.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
 
   return (
     <div className="pt-12 md:pt-16 pb-20 md:pb-32 px-5 sm:px-8 bg-dot-grid text-[#111111] max-w-full overflow-x-clip">
@@ -53,9 +22,19 @@ const Contact: React.FC = () => {
             <h1 className="type-hero mb-6">
               Get Your Website <span className="text-[#FF4D00]">Started.</span>
             </h1>
-            <p className="type-lead mb-10 md:mb-12 max-w-md">
-              Fill out the form or reach out directly on WhatsApp or phone. I reply within a few hours.
+            <p className="type-lead mb-8 md:mb-10 max-w-md">
+              Answer 5 quick questions and your project brief goes straight to my inbox — or reach out directly on WhatsApp or phone.
             </p>
+
+            <div className="mb-8">
+              <button
+                type="button"
+                onClick={() => openInquiryModal()}
+                className="brutal-btn-orange type-btn px-7 py-3.5 text-xs cursor-pointer"
+              >
+                Open Quick Contact Popup ↗
+              </button>
+            </div>
 
             <div className="space-y-6">
               <div className="brutal-card rounded-2xl p-5">
@@ -87,76 +66,17 @@ const Contact: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Project Inquiry Form */}
-          <div className="brutal-card p-7 md:p-11 rounded-[32px] w-full mx-auto">
-            <p className="type-eyebrow mb-2">Project Brief</p>
-            <h2 className="type-card-title text-[#111111] mb-8">Tell Me About Your Business</h2>
-
-            {isSubmitted ? (
-              <div className="p-6 md:p-8 bg-[#FFC72C] border-2 border-[#111111] shadow-[4px_4px_0px_#111111] rounded-2xl text-center text-[#111111] font-bold type-lead animate-fade-up">
-                Thank you! I&apos;ll message you on WhatsApp within a few hours.
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="space-y-2">
-                  <label htmlFor="contact-name" className="type-label block">
-                    Your Name
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    name="name"
-                    required
-                    placeholder="Your Full Name"
-                    className="type-body w-full bg-[#FAF6F0] px-4 py-3.5 border-2 border-[#111111] rounded-xl text-[#111111] focus:bg-white focus:border-[#FF4D00] outline-none transition-colors placeholder:text-[#78716C]"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label htmlFor="contact-whatsapp" className="type-label block">
-                    Your WhatsApp Number
-                  </label>
-                  <input
-                    id="contact-whatsapp"
-                    type="tel"
-                    name="whatsapp_number"
-                    required
-                    placeholder="+91 98765 43210"
-                    className="type-body tabular-nums w-full bg-[#FAF6F0] px-4 py-3.5 border-2 border-[#111111] rounded-xl text-[#111111] focus:bg-white focus:border-[#FF4D00] outline-none transition-colors placeholder:text-[#78716C]"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label htmlFor="contact-message" className="type-label block">
-                    Your Business &amp; Requirements
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    rows={4}
-                    name="message"
-                    required
-                    placeholder="Example: I run a coaching institute in Delhi and need a 5-page website with WhatsApp button and course details."
-                    className="type-body w-full bg-[#FAF6F0] px-4 py-3.5 border-2 border-[#111111] rounded-xl text-[#111111] focus:bg-white focus:border-[#FF4D00] outline-none transition-colors placeholder:text-[#78716C]"
-                  ></textarea>
-                </div>
-
-                {error && <p className="type-caption text-[#FF4D00] font-bold">{error}</p>}
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="brutal-btn-primary type-btn w-full py-4 px-6 disabled:opacity-50 cursor-pointer"
-                >
-                  {isSubmitting ? 'Sending...' : 'Send Inquiry'}
-                </button>
-              </form>
-            )}
+          {/* Right Column: 5-Step Guided Project Inquiry Form */}
+          <div className="w-full mx-auto">
+            <InquiryFormSteps embedded={true} />
 
             {/* Direct WhatsApp Action Button */}
-            <div className="mt-6 pt-6 border-t-2 border-[#111111]/15">
+            <div className="mt-5">
               <a
                 href={`https://wa.me/${BUSINESS_INFO.whatsapp}?text=Hi%20Divyansh%2C%20I%20want%20a%20website%20for%20my%20business`}
                 target="_blank"
                 rel="noreferrer"
-                className="brutal-btn-orange type-btn block w-full text-center py-3.5 px-6"
+                className="brutal-btn-secondary type-btn block w-full text-center py-3.5 px-6"
               >
                 Or WhatsApp Me Directly →
               </a>

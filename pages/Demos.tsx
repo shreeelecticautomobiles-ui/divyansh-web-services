@@ -1,13 +1,14 @@
 import React from 'react';
-import { BUSINESS_INFO } from '../constants';
 import { useSEO } from '../components/SEO';
 import { FadeIn } from '../components/motion/FadeIn';
 import { Magnet } from '../components/motion/Magnet';
 import { WorkBrowserGrid } from '../components/WorkBrowserGrid';
+import { useInquiryModal } from '../components/ProjectInquiryModal';
 import { PORTFOLIO_PROJECTS } from '../data/projectsData';
 import { ArrowRight } from 'lucide-react';
 
 const Demos: React.FC = () => {
+  const { openInquiryModal } = useInquiryModal();
   useSEO({
     title: 'Our Work & Client Websites | Divyansh Web Services',
     description:
@@ -43,13 +44,14 @@ const Demos: React.FC = () => {
 
             <div className="w-full max-w-md mx-auto flex justify-center">
               <Magnet padding={60} strength={3}>
-                <a
-                  href={`https://wa.me/${BUSINESS_INFO.whatsapp}`}
-                  className="brutal-btn-primary type-btn px-8 py-4 text-sm"
+                <button
+                  type="button"
+                  onClick={() => openInquiryModal('Website')}
+                  className="brutal-btn-primary type-btn px-8 py-4 text-sm cursor-pointer"
                 >
                   <span>Start Your Website Now</span>
                   <ArrowRight className="w-4 h-4" />
-                </a>
+                </button>
               </Magnet>
             </div>
           </div>

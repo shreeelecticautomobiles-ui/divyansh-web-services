@@ -6,6 +6,7 @@ export interface ProjectData {
   type: string;
   category: string;
   tag: string;
+  region?: string;
   url: string;
   description: string;
   col1Img1: string;
@@ -19,6 +20,48 @@ export const PORTFOLIO_PROJECTS: ProjectData[] = [
   {
     id: "01",
     number: "01",
+    title: "NIVORA WORKFORCE",
+    name: "NIVORA WORKFORCE D.O.O.",
+    type: "RECRUITMENT",
+    category: "COMMERCIAL",
+    tag: "Real Client · Recruitment",
+    region: "Slovenia",
+    url: "https://nivoraworkforce.si/",
+    description: "International workforce & European recruitment agency platform connecting enterprises in Slovenia with vetted global talent.",
+    col1Img1: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&q=80&w=800",
+    col1Img2: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800",
+    col2Img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200",
+    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200",
+    images: [
+      "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&q=80&w=800",
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800",
+      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1200"
+    ]
+  },
+  {
+    id: "02",
+    number: "02",
+    title: "DANCE WITH DEV",
+    name: "DANCE WITH DEV · KDP DANCE CO.",
+    type: "EVENTS",
+    category: "COMMERCIAL",
+    tag: "Real Client · Dance & Events",
+    region: "Delhi NCR",
+    url: "https://dancewithdev.com/",
+    description: "Wedding choreography, Sangeet productions, and dance academy website by Dev Bhatt with showcase reels and instant bookings.",
+    col1Img1: "https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&q=80&w=800",
+    col1Img2: "https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&q=80&w=800",
+    col2Img: "https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&q=80&w=1200",
+    image: "https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&q=80&w=1200",
+    images: [
+      "https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&q=80&w=800",
+      "https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&q=80&w=800",
+      "https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&q=80&w=1200"
+    ]
+  },
+  {
+    id: "03",
+    number: "03",
     title: "NOVAM WEALTH",
     name: "NOVAM WEALTH",
     type: "FINANCE",
@@ -37,8 +80,8 @@ export const PORTFOLIO_PROJECTS: ProjectData[] = [
     ]
   },
   {
-    id: "02",
-    number: "02",
+    id: "04",
+    number: "04",
     title: "RAJ SIR DELHI",
     name: "RAJ SIR DELHI",
     type: "EDUCATION",
@@ -57,8 +100,8 @@ export const PORTFOLIO_PROJECTS: ProjectData[] = [
     ]
   },
   {
-    id: "03",
-    number: "03",
+    id: "05",
+    number: "05",
     title: "TARA SIR ENGLISH",
     name: "TARA SIR ENGLISH CLASSES",
     type: "EDUCATION",
@@ -77,8 +120,8 @@ export const PORTFOLIO_PROJECTS: ProjectData[] = [
     ]
   },
   {
-    id: "04",
-    number: "04",
+    id: "06",
+    number: "06",
     title: "CCT COMPUTER EDUCATION",
     name: "CCT COMPUTER EDUCATION",
     type: "EDUCATION",
@@ -97,8 +140,8 @@ export const PORTFOLIO_PROJECTS: ProjectData[] = [
     ]
   },
   {
-    id: "05",
-    number: "05",
+    id: "07",
+    number: "07",
     title: "SHREE ELECTRIC",
     name: "SHREE ELECTRIC AUTOMOBILES",
     type: "AUTOMOBILES",
@@ -117,8 +160,8 @@ export const PORTFOLIO_PROJECTS: ProjectData[] = [
     ]
   },
   {
-    id: "06",
-    number: "06",
+    id: "08",
+    number: "08",
     title: "BHAGWAT DENTAL CLINIC",
     name: "BHAGWAT DENTAL CLINIC",
     type: "HEALTHCARE",
@@ -137,8 +180,8 @@ export const PORTFOLIO_PROJECTS: ProjectData[] = [
     ]
   },
   {
-    id: "07",
-    number: "07",
+    id: "09",
+    number: "09",
     title: "ENGLISH JOURNEY",
     name: "ENGLISH JOURNEY INSTITUTE",
     type: "EDUCATION",
@@ -157,8 +200,8 @@ export const PORTFOLIO_PROJECTS: ProjectData[] = [
     ]
   },
   {
-    id: "08",
-    number: "08",
+    id: "10",
+    number: "10",
     title: "SKILL MENTOR ACADEMY",
     name: "SKILL MENTOR ACADEMY",
     type: "EDUCATION",
@@ -177,8 +220,8 @@ export const PORTFOLIO_PROJECTS: ProjectData[] = [
     ]
   },
   {
-    id: "09",
-    number: "09",
+    id: "11",
+    number: "11",
     title: "THE VELVET SHADOW",
     name: "THE VELVET SHADOW STUDIOS",
     type: "STUDIO",
@@ -197,8 +240,8 @@ export const PORTFOLIO_PROJECTS: ProjectData[] = [
     ]
   },
   {
-    id: "10",
-    number: "10",
+    id: "12",
+    number: "12",
     title: "THE SPICE COURTYARD",
     name: "THE SPICE COURTYARD",
     type: "RESTAURANT",
@@ -217,8 +260,8 @@ export const PORTFOLIO_PROJECTS: ProjectData[] = [
     ]
   },
   {
-    id: "11",
-    number: "11",
+    id: "13",
+    number: "13",
     title: "IRON DISTRICT GYM",
     name: "IRON DISTRICT GYM",
     type: "FITNESS",
@@ -237,8 +280,8 @@ export const PORTFOLIO_PROJECTS: ProjectData[] = [
     ]
   },
   {
-    id: "12",
-    number: "12",
+    id: "14",
+    number: "14",
     title: "POWERZONE GYM",
     name: "POWERZONE GYM",
     type: "FITNESS",
@@ -257,8 +300,8 @@ export const PORTFOLIO_PROJECTS: ProjectData[] = [
     ]
   },
   {
-    id: "13",
-    number: "13",
+    id: "15",
+    number: "15",
     title: "RAJ HEALTH CLINIC",
     name: "RAJ HEALTH CLINIC",
     type: "HEALTHCARE",
@@ -277,8 +320,8 @@ export const PORTFOLIO_PROJECTS: ProjectData[] = [
     ]
   },
   {
-    id: "14",
-    number: "14",
+    id: "16",
+    number: "16",
     title: "WOW UNISEX SALOON",
     name: "WOW UNISEX SALOON",
     type: "SALOON",

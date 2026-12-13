@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'motion/react';
 import { BUSINESS_INFO, ROUTES } from '../constants';
+import { useInquiryModal } from './ProjectInquiryModal';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -11,13 +13,22 @@ let scrollPosition = 0;
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [showEnquiryPill, setShowEnquiryPill] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const { isOpen: isInquiryOpen, openInquiryModal } = useInquiryModal();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setShowEnquiryPill(true);
+    }, 10000);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const openMenu = () => {
@@ -48,6 +59,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   }, []);
 
   const navLinks = [
+    { name: 'Home', path: ROUTES.home },
     { name: 'Work', path: ROUTES.demos },
     { name: 'Services', path: ROUTES.services },
     { name: 'About', path: ROUTES.about },
@@ -86,12 +98,12 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
               }
             }}
           >
-            <span className="w-10 h-10 rounded-lg border-2 border-[#111111] bg-white overflow-hidden flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#111111] transition-transform duration-200 group-hover:-translate-y-0.5">
+            <span className="w-10 h-10 rounded-lg border-2 border-[#111111] bg-[#FF4D00] overflow-hidden flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#111111] transition-transform duration-200 group-hover:-translate-y-0.5">
               <img
-                src="https://i.ibb.co/MkxhrhbR/dw-logo.png"
+                src="https://i.ibb.co/8FH7y5P/Bold-Orange-DW-App-Icon.png"
                 alt="Divyansh Web Services logo"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-contain"
+                className="w-full h-full object-cover"
               />
             </span>
             <span className="font-display text-sm sm:text-base md:text-[17px] tracking-tight text-[#111111] group-hover:text-[#FF4D00] transition-colors uppercase leading-none whitespace-nowrap">
@@ -113,12 +125,13 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 {link.name}
               </Link>
             ))}
-            <a
-              href={`https://wa.me/${BUSINESS_INFO.whatsapp}`}
-              className="brutal-btn-primary type-btn px-5 py-2.5 text-xs shrink-0"
+            <button
+              type="button"
+              onClick={() => openInquiryModal()}
+              className="brutal-btn-primary type-btn px-5 py-2.5 text-xs shrink-0 cursor-pointer"
             >
               Start a Project
-            </a>
+            </button>
           </nav>
 
           <button
@@ -192,12 +205,16 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
               ))}
             </div>
 
-            <a
-              href={`https://wa.me/${BUSINESS_INFO.whatsapp}`}
-              className="brutal-btn-primary type-btn mt-4 py-4 px-6 text-center"
+            <button
+              type="button"
+              onClick={() => {
+                closeMenu();
+                openInquiryModal();
+              }}
+              className="brutal-btn-primary type-btn mt-4 py-4 px-6 text-center cursor-pointer"
             >
               Start a Project
-            </a>
+            </button>
           </div>
         )}
       </header>
@@ -210,12 +227,12 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-14 mb-12 md:mb-16 text-center md:text-left">
             <div className="md:col-span-2 flex flex-col items-center md:items-start">
               <div className="flex items-center gap-3 mb-4">
-                <span className="w-10 h-10 rounded-lg bg-white border-2 border-[#FAF6F0] overflow-hidden flex items-center justify-center shrink-0">
+                <span className="w-10 h-10 rounded-lg bg-[#FF4D00] border-2 border-[#FAF6F0] overflow-hidden flex items-center justify-center shrink-0">
                   <img
-                    src="https://i.ibb.co/MkxhrhbR/dw-logo.png"
+                    src="https://i.ibb.co/8FH7y5P/Bold-Orange-DW-App-Icon.png"
                     alt="Divyansh Web Services logo"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-cover"
                   />
                 </span>
                 <h3 className="font-display text-xl md:text-2xl tracking-tight uppercase leading-tight">
@@ -226,24 +243,6 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
               <p className="type-body max-w-md text-[#D6CFC5]">
                 Affordable, mobile-friendly websites for coaching institutes, clinics, and small businesses in Delhi.
               </p>
-              <div className="mt-6 flex gap-6 justify-center md:justify-start">
-                {['LinkedIn', 'Twitter', 'Instagram'].map((social) => {
-                  let ariaLabel = '';
-                  if (social === 'Twitter') ariaLabel = 'Follow us on Twitter';
-                  else if (social === 'Instagram') ariaLabel = 'Follow us on Instagram';
-                  else if (social === 'LinkedIn') ariaLabel = 'Connect on LinkedIn';
-                  return (
-                    <a
-                      key={social}
-                      href={`#${social.toLowerCase()}`}
-                      aria-label={ariaLabel}
-                      className="type-caption text-[#D6CFC5] hover:text-[#FFC72C] uppercase tracking-wider transition-colors"
-                    >
-                      {social}
-                    </a>
-                  );
-                })}
-              </div>
             </div>
 
             <div>
@@ -312,6 +311,42 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           </div>
         </div>
       </footer>
+
+      {/* Floating Quick-Contact Dock (Shows 'Fill your enquiry →' pill after 10 seconds) */}
+      <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[950] flex items-center gap-3">
+        <AnimatePresence>
+          {showEnquiryPill && !isInquiryOpen && (
+            <motion.button
+              type="button"
+              initial={{ opacity: 0, x: 20, scale: 0.9 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, x: 14, scale: 0.92 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 26 }}
+              onClick={() => openInquiryModal()}
+              className="bg-[#FFC72C] text-[#111111] border-2 border-[#111111] shadow-[4px_4px_0px_#111111] hover:bg-[#FF4D00] hover:text-white hover:-translate-y-0.5 active:translate-y-0.5 transition-colors rounded-full px-5 py-2.5 font-body text-sm font-extrabold tracking-tight whitespace-nowrap flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>Fill your enquiry</span>
+              <span aria-hidden="true">→</span>
+            </motion.button>
+          )}
+        </AnimatePresence>
+
+        <button
+          type="button"
+          onClick={() => openInquiryModal()}
+          aria-label="Open quick project inquiry form"
+          title="Start a Project"
+          className="relative w-14 h-14 rounded-full bg-[#FF4D00] border-2 border-[#111111] shadow-[4px_4px_0px_#111111] hover:-translate-y-0.5 active:translate-y-0.5 transition-all flex items-center justify-center shrink-0 cursor-pointer"
+        >
+          <img
+            src="https://i.ibb.co/8FH7y5P/Bold-Orange-DW-App-Icon.png"
+            alt="Divyansh Web Services"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover rounded-full"
+          />
+          <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#FFC72C] border-2 border-[#111111]" />
+        </button>
+      </div>
     </div>
   );
 };
